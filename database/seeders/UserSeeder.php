@@ -12,20 +12,20 @@ class UserSeeder extends Seeder
     {
         // Akun Direktur — akses penuh
         User::updateOrCreate(
-            ['username' => 'direktur'],
+            ['username' => env('INITIAL_ADMIN_USERNAME', 'direktur')],
             [
                 'name' => 'Winardo Mardanus',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make(env('INITIAL_ADMIN_PASSWORD', 'ChangeMe123!')),
                 'role' => 'direktur',
             ]
         );
 
         // Akun Pegawai — CRUD transaksi, master read-only
         User::updateOrCreate(
-            ['username' => 'pegawai'],
+            ['username' => env('INITIAL_STAFF_USERNAME', 'pegawai')],
             [
                 'name' => 'Andi Pratama',
-                'password' => Hash::make('staff123'),
+                'password' => Hash::make(env('INITIAL_STAFF_PASSWORD', 'ChangeMe123!')),
                 'role' => 'pegawai',
             ]
         );
